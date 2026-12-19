@@ -9,161 +9,287 @@
 <title>Sai Prathyusha Danthuluri — DevOps Engineer</title>
 <style>
 :root{
-  --bg:#06231f; --bg2:#082e28; --panel:#0a3830; --panel2:#0d443a;
-  --ink:#f2f7f4; --muted:#b9d2c9; --faint:#8fb3a7;
-  --teal:#2dd4bf; --teal2:#5eead4; --amber:#fbbf24; --line:rgba(94,234,212,.18);
-  --radius:18px; --max:1120px;
+  --bg:#050d15; --bg2:#081522; --panel:#0b1c2c; --panel2:#0e2438;
+  --ink:#eef7f2; --muted:#b7cbd3; --faint:#93aebc;
+  --signal:#2ef2a0; --cyan:#35d3e8; --amber:#ffb224; --coral:#ff7a66; --violet:#a394ff;
+  --line:rgba(120,190,210,.22); --max:1180px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-a{color:var(--teal2)}
-::selection{background:var(--teal);color:#04201b}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+a{color:var(--cyan)}
+::selection{background:var(--signal);color:#03130b}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 
-/* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(6,35,31,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:8px;min-height:64px}
-.brand{font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px}
-.brand .dot{width:34px;height:34px;border-radius:10px;background:var(--teal);color:#04201b;display:grid;place-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:14px;flex:none}
-.brand small{display:block;font-weight:600;color:var(--faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
-.navlinks{display:flex;gap:2px;flex-wrap:wrap}
-.navlinks a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;padding:10px 11px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
-.navlinks a:hover,.navlinks a.active{color:#04201b;background:var(--teal2)}
-.menu-btn{display:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;min-height:44px;cursor:pointer}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(5,13,21,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,var(--coral),var(--amber) 28%,var(--cyan) 55%,var(--signal) 78%,var(--violet))}
+.nav{display:flex;align-items:center;gap:10px;min-height:68px}
+.brand{color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:12px;min-height:48px;min-width:0}
+.brand .mono{flex:none;font-family:var(--mono);font-weight:800;font-size:15px;letter-spacing:.06em;color:#03130b;
+  background:linear-gradient(120deg,var(--signal),var(--cyan));padding:10px 12px;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.brand .who{font-weight:850;letter-spacing:-.015em;font-size:17px;line-height:1.15;white-space:nowrap}
+.brand small{display:block;font-family:var(--mono);font-weight:600;color:var(--faint);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.navlinks{display:flex;gap:2px}
+.navlinks a{color:var(--muted);text-decoration:none;font-weight:650;font-size:13.5px;padding:10px 9px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.navlinks a:hover,.navlinks a.active{color:#03130b;background:var(--signal)}
+.menu-btn{display:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 16px;font:inherit;font-weight:750;min-height:44px;cursor:pointer}
 
-/* hero */
-.hero{position:relative;overflow:hidden;background:
-  radial-gradient(720px 420px at 88% -10%,rgba(45,212,191,.28),transparent 62%),
-  radial-gradient(560px 380px at -10% 110%,rgba(251,191,36,.12),transparent 60%),
-  linear-gradient(160deg,var(--bg2),var(--bg) 70%)}
-.hero .wrap{padding:64px 20px 56px}
-.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--teal2);letter-spacing:.04em;margin:0 0 14px}
-.eyebrow .pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:1px}
-h1{font-size:clamp(38px,6.4vw,68px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;max-width:15ch}
-h1 .accent{color:var(--teal2)}
-.lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:62ch;margin:0 0 28px}
+/* ---------- hero: control room ---------- */
+.hero{position:relative;overflow:hidden;
+  background:
+    radial-gradient(760px 460px at 92% -12%,rgba(163,148,255,.20),transparent 62%),
+    radial-gradient(640px 420px at -8% 108%,rgba(46,242,160,.13),transparent 60%),
+    linear-gradient(165deg,var(--bg2),var(--bg) 72%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(rgba(120,190,210,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,190,210,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(90% 90% at 50% 30%,#000 30%,transparent 100%);
+          mask-image:radial-gradient(90% 90% at 50% 30%,#000 30%,transparent 100%)}
+.hero .wrap{position:relative;padding:58px 22px 54px}
+.statusline{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;
+  color:var(--muted);border:1px solid var(--line);background:rgba(11,28,44,.75);border-radius:999px;padding:8px 16px 8px 12px;margin:0 0 30px}
+.statusline .live{width:9px;height:9px;border-radius:50%;background:var(--signal);flex:none;box-shadow:0 0 0 0 rgba(46,242,160,.55);animation:ping 2.2s ease-out infinite}
+.statusline b{color:var(--signal);font-weight:700}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(46,242,160,.5)}70%{box-shadow:0 0 0 9px rgba(46,242,160,0)}100%{box-shadow:0 0 0 0 rgba(46,242,160,0)}}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.85fr);gap:44px;align-items:start}
+h1{margin:0;font-size:clamp(44px,7.2vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:900;text-transform:uppercase}
+h1 .row{display:block}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--cyan)}
+h1 .dotend{color:var(--signal)}
+.headline{font-size:clamp(24px,3.6vw,38px);font-weight:850;letter-spacing:-.025em;line-height:1.15;margin:26px 0 16px;max-width:22ch}
+.headline .grad{background:linear-gradient(92deg,var(--amber),var(--signal) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(16px,2vw,18.5px);color:var(--muted);max-width:58ch;margin:0 0 30px}
 .lede strong{color:var(--ink)}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
-.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15px;border:1px solid transparent}
-.btn.primary{background:var(--teal);color:#04201b}
-.btn.primary:hover{background:var(--teal2)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--teal);color:var(--teal2)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:13px 22px;font-weight:800;text-decoration:none;font-size:15px;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn.primary{background:var(--signal);color:#03130b}
+.btn.primary:hover{background:#7dffc4}
+.btn.ghost{background:rgba(11,28,44,.8);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
 .btn svg{width:19px;height:19px;flex:none}
 
-/* pipeline strip */
-.pipeline{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;max-width:860px}
-.stage{background:rgba(10,56,48,.72);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.stage .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
-.stage h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
-.stage p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
-.stage.hot{border-color:rgba(45,212,191,.55);background:rgba(13,68,58,.85)}
-.arrow{align-self:center;color:var(--teal);font-size:22px;font-weight:800}
+/* terminal */
+.terminal{background:rgba(4,12,20,.92);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transform:rotate(1.2deg);box-shadow:24px 28px 0 rgba(53,211,232,.07)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;flex:none}
+.term-bar i:nth-child(1){background:var(--coral)}.term-bar i:nth-child(2){background:var(--amber)}.term-bar i:nth-child(3){background:var(--signal)}
+.term-bar span{font-family:var(--mono);font-size:12px;color:var(--faint);margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term-body{padding:18px 18px 20px;font-family:var(--mono);font-size:13.5px;line-height:1.9}
+.term-body p{margin:0;overflow-wrap:anywhere}
+.term-body .cmd{color:var(--cyan)}
+.term-body .cmd::before{content:"$ ";color:var(--signal);font-weight:800}
+.term-body .out{color:var(--muted);padding-left:16px}
+.term-body .out b{color:var(--ink);font-weight:700}
+.term-body .ok{color:var(--signal);font-weight:700}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--signal);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
-/* sections */
-section{padding:64px 0}
+/* pipeline path */
+.pipe{margin-top:52px;position:relative}
+.pipe-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 18px}
+.pipe-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pipe-track::before{content:"";position:absolute;left:4%;right:4%;top:15px;height:2px;
+  background:repeating-linear-gradient(90deg,var(--coral) 0 10px,transparent 10px 18px,var(--amber) 18px 28px,transparent 28px 36px,var(--cyan) 36px 46px,transparent 46px 54px,var(--signal) 54px 64px,transparent 64px 72px,var(--violet) 72px 82px,transparent 82px 90px);
+  opacity:.65}
+.pipe-dot{position:absolute;top:11px;left:4%;width:10px;height:10px;border-radius:50%;background:#fff;
+  box-shadow:0 0 14px 3px rgba(46,242,160,.8);animation:travel 7s ease-in-out infinite;z-index:2}
+@keyframes travel{0%{left:4%}50%{left:calc(96% - 10px)}100%{left:4%}}
+.node{position:relative;padding-top:0}
+.node .pin{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);
+  border:2px solid var(--c);color:var(--c);font-family:var(--mono);font-size:12px;font-weight:800;position:relative;z-index:1;margin-bottom:14px}
+.node h3{margin:0 0 5px;font-size:16.5px;letter-spacing:-.01em;color:var(--c)}
+.node p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;max-width:24ch}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0}
+.ticker-inner{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.ticker-inner span{padding:0 18px}
+.ticker-inner b{color:var(--cyan);font-weight:700}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:72px 0;position:relative}
 section.alt{background:var(--bg2);border-block:1px solid var(--line)}
-.sec-head{margin-bottom:30px;max-width:70ch}
-.sec-head .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2);margin:0 0 8px}
-h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;line-height:1.12;margin:0 0 10px}
-.sec-head p{color:var(--muted);margin:0}
-.about-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:start}
-.about-grid p{color:var(--muted);margin:0 0 16px;font-size:16.5px}
-.about-grid p strong{color:var(--ink)}
-.facts{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.facts h3{margin:0 0 14px;font-size:15px;letter-spacing:.02em}
-.facts dl{margin:0;display:grid;gap:14px}
-.facts dt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.facts dd{margin:2px 0 0;font-weight:700;font-size:15px;line-height:1.45}
+.sec-head{display:flex;align-items:flex-end;gap:20px;margin-bottom:38px;flex-wrap:wrap}
+.sec-head .num{font-family:var(--mono);font-size:13px;font-weight:800;color:#03130b;background:var(--amber);
+  padding:6px 10px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));flex:none;margin-bottom:6px}
+.sec-head .titles{flex:1;min-width:min(100%,320px)}
+.sec-head .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 6px}
+h2{font-size:clamp(28px,4.2vw,42px);letter-spacing:-.028em;line-height:1.1;margin:0;font-weight:880}
+.sec-head .sub{color:var(--muted);margin:8px 0 0;max-width:62ch}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:48px;align-items:start}
+.pull{position:sticky;top:104px}
+.pull blockquote{margin:0;font-size:clamp(24px,3vw,33px);font-weight:850;letter-spacing:-.025em;line-height:1.25}
+.pull blockquote .hl{color:var(--signal)}
+.pull blockquote .hl2{color:var(--amber)}
+.facts{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.facts h3{margin:0;padding:13px 18px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);background:rgba(53,211,232,.07);border-bottom:1px solid var(--line)}
+.facts dl{margin:0}
+.facts .row{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:13px 18px;border-bottom:1px dashed rgba(120,190,210,.16)}
+.facts .row:last-child{border-bottom:0}
+.facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.facts dd{margin:0;font-weight:700;font-size:14.5px;line-height:1.5}
 .facts dd span{color:var(--muted);font-weight:600}
+.about-copy p{color:var(--muted);margin:0 0 18px;font-size:16.5px}
+.about-copy p strong{color:var(--ink)}
+.about-copy p:first-child{font-size:18.5px;color:var(--ink)}
+.about-copy .metric{color:var(--signal);font-weight:850;white-space:nowrap}
 
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.skill{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.skill h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:9px}
-.skill h3 .ic{width:30px;height:30px;border-radius:9px;background:rgba(45,212,191,.14);display:grid;place-items:center;flex:none}
-.skill h3 svg{width:17px;height:17px;stroke:var(--teal2)}
+/* skills: stack layers */
+.stack{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:74px 230px 1fr;gap:20px;align-items:center;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-left:calc(var(--i) * 26px)}
+.layer:hover{border-color:var(--c)}
+.layer .lvl{font-family:var(--mono);font-weight:800;font-size:13px;color:var(--c)}
+.layer h3{margin:0;font-size:16px;display:flex;align-items:center;gap:10px}
+.layer h3 svg{width:19px;height:19px;stroke:var(--c);flex:none}
 .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
-.tags li{font-size:13px;font-weight:700;color:var(--muted);background:rgba(6,35,31,.55);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.tags li{font-family:var(--mono);font-size:12.5px;font-weight:650;color:var(--muted);background:rgba(5,13,21,.6);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
 
-/* timeline */
-.timeline{position:relative;margin-left:8px;padding-left:30px;border-left:2px solid var(--line);display:grid;gap:34px}
-.job{position:relative}
-.job::before{content:"";position:absolute;left:-39px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
-.job.current::before{background:var(--amber);border-color:var(--amber)}
-.job .when{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--teal2);margin:0 0 4px}
+/* experience: pipeline timeline */
+.timeline{position:relative;display:grid;gap:26px}
+.timeline::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--signal),var(--cyan) 40%,var(--amber) 75%,var(--coral));opacity:.55}
+.job{position:relative;padding-left:64px;max-width:860px}
+.job:nth-child(even){margin-left:auto;width:100%}
+.job .gate{position:absolute;left:0;top:20px;width:40px;height:40px;border-radius:50%;background:var(--bg);
+  border:2px solid var(--c);display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;font-weight:800;color:var(--c);z-index:1}
+.job .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.job .panel:hover{border-color:var(--c)}
+.job .when{font-family:var(--mono);font-size:12.5px;color:var(--c);margin:0 0 5px;letter-spacing:.04em}
 .job h3{margin:0;font-size:21px;letter-spacing:-.015em}
-.job .org{color:var(--muted);font-weight:700;margin:2px 0 10px}
-.job p{color:var(--muted);margin:0;max-width:72ch}
-.badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#04201b;background:var(--amber);border-radius:999px;padding:3px 10px;vertical-align:3px;margin-left:8px}
+.job .org{color:var(--muted);font-weight:750;margin:3px 0 10px}
+.job p{color:var(--muted);margin:0}
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:#03130b;background:var(--signal);border-radius:999px;padding:3px 10px;vertical-align:3px;margin-left:9px}
 
-/* projects */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.filters button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;font-size:14px;min-height:44px;cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--teal);color:#04201b;border-color:var(--teal)}
-.projects{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
-.card:hover{border-color:rgba(45,212,191,.5)}
-.card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
-.card h3{margin:0;font-size:23px;letter-spacing:-.02em}
-.card .kind{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal2);white-space:nowrap;padding-top:8px}
-.card p{color:var(--muted);margin:0 0 16px}
-.card .note{font-size:13.5px;color:var(--faint);border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
-.card .tags{margin-bottom:18px}
-.card .gh{margin-top:16px}
-.card .gh a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:11px;background:rgba(45,212,191,.13);color:var(--teal2);font-weight:800;text-decoration:none;font-size:14.5px}
-.card .gh a:hover{background:var(--teal);color:#04201b}
+/* projects: service dashboards */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 19px;font:inherit;font-weight:800;font-size:14px;min-height:44px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--signal);color:#03130b;border-color:var(--signal)}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:var(--c)}
+.card .bar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:rgba(5,13,21,.55);border-bottom:1px solid var(--line)}
+.card .bar i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.card .bar .svc{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{margin-left:auto;flex:none;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--c);border:1px solid var(--c);border-radius:999px;padding:3px 10px}
+.card .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:9px}
+.card h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.card .kind{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);white-space:nowrap;padding-top:8px}
+.card p{color:var(--muted);margin:0 0 15px}
+.spark{width:100%;height:38px;margin:2px 0 16px}
+.spark polyline{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.spark .area{fill:var(--c);opacity:.1;stroke:none}
+.card .tags{margin-bottom:16px}
+.card .note{font-size:13.5px;color:var(--faint);border-top:1px dashed var(--line);padding-top:13px;margin-top:auto}
+.card .note strong{color:var(--muted)}
+.card .gh{margin:16px 0 0}
+.card .gh a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 17px;border-radius:10px;background:rgba(46,242,160,.12);color:var(--signal);font-weight:800;text-decoration:none;font-size:14.5px}
+.card .gh a:hover{background:var(--signal);color:#03130b}
 .card .gh svg{width:18px;height:18px}
 .card[hidden]{display:none}
 
-/* certs + education */
-.certs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cert{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;align-items:flex-start}
-.cert .seal{width:44px;height:44px;border-radius:13px;background:rgba(251,191,36,.15);display:grid;place-items:center;flex:none}
-.cert .seal svg{width:23px;height:23px;stroke:var(--amber)}
-.cert h3{margin:0 0 3px;font-size:16.5px;line-height:1.35}
-.cert p{margin:0;color:var(--faint);font-size:13.5px;font-weight:700}
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.degree{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
-.degree .when{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--teal2);margin:0 0 6px}
-.degree h3{margin:0 0 4px;font-size:21px;letter-spacing:-.015em;line-height:1.3}
-.degree .school{color:var(--muted);font-weight:700;margin:0 0 14px}
-.degree .grade{display:inline-block;background:rgba(45,212,191,.13);color:var(--teal2);font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px}
+/* certifications: credential badges */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert{position:relative;background:var(--panel);border:1px solid var(--line);padding:24px 22px 22px;text-align:left;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.cert::before{content:"";position:absolute;top:0;right:0;width:22px;height:22px;background:var(--c);opacity:.9;
+  clip-path:polygon(0 0,100% 100%,0 100%)}
+.cert .seal{width:48px;height:48px;display:grid;place-items:center;margin-bottom:15px;background:rgba(255,178,36,.12);
+  clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
+.cert .seal svg{width:23px;height:23px;stroke:var(--c)}
+.cert h3{margin:0 0 5px;font-size:16.5px;line-height:1.38;min-height:2.76em}
+.cert p{margin:0;color:var(--faint);font-family:var(--mono);font-size:12.5px;font-weight:650}
+.cert p b{color:var(--c)}
+
+/* education */
+.edu{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.degree{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+.degree:last-child{margin-top:34px}
+.degree .when{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin:0 0 7px}
+.degree h3{margin:0 0 4px;font-size:22px;letter-spacing:-.015em;line-height:1.3}
+.degree .school{color:var(--muted);font-weight:700;margin:0 0 16px}
+.degree .grade{display:inline-block;font-family:var(--mono);background:rgba(46,242,160,.12);color:var(--signal);font-weight:800;font-size:13.5px;border-radius:999px;padding:6px 15px}
 
 /* contact */
-.contact{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:clamp(26px,5vw,48px);text-align:left}
-.contact h2{max-width:22ch}
-.contact p{color:var(--muted);max-width:60ch;margin:0 0 26px}
-footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--faint);font-size:14px}
+.contact{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,52px);
+  background:
+    radial-gradient(520px 300px at 100% 0%,rgba(163,148,255,.22),transparent 62%),
+    radial-gradient(460px 280px at 0% 110%,rgba(46,242,160,.16),transparent 60%),
+    linear-gradient(150deg,var(--panel2),var(--panel))}
+.contact .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px}
+.contact h2{max-width:20ch;font-size:clamp(30px,4.6vw,46px)}
+.contact p{color:var(--muted);max-width:60ch;margin:14px 0 28px;font-size:16.5px}
+footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--faint);font-size:14px}
 footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .fname{color:var(--muted);font-weight:750}
 footer nav{display:flex;gap:4px;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none;font-weight:700;padding:9px 10px;min-height:40px;display:inline-flex;align-items:center;border-radius:9px}
-footer a:hover{color:var(--teal2)}
+footer a:hover{color:var(--signal)}
 
-.reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
+  .statusline .live,.cursor,.pipe-dot,.ticker-inner{animation:none}
+  .ticker-inner{flex-wrap:wrap;width:auto;white-space:normal}
 }
-@media (max-width:900px){
-  .skills{grid-template-columns:1fr 1fr}
-  .about-grid{grid-template-columns:1fr}
-}
-@media (max-width:720px){
+@media (max-width:1020px){
   .menu-btn{display:block}
-  .navlinks{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 16px 16px;flex-direction:column}
+  .navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:12px 18px 18px;flex-direction:column}
   .navlinks.open{display:flex}
-  .navlinks a{padding:12px;font-size:16px}
-  .pipeline{grid-template-columns:1fr}
-  .arrow{transform:rotate(90deg);justify-self:center}
-  .projects,.certs,.edu{grid-template-columns:1fr}
-  section{padding:48px 0}
-  .hero .wrap{padding:44px 20px 44px}
+  .navlinks a{padding:13px 12px;font-size:16px}
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .terminal{transform:none;max-width:620px}
+  .about-grid{grid-template-columns:1fr;gap:34px}
+  .pull{position:static}
+  .layer{margin-left:0}
+  .certs{grid-template-columns:1fr 1fr}
 }
-@media (max-width:460px){.skills{grid-template-columns:1fr}}
+@media (max-width:760px){
+  section{padding:52px 0}
+  .hero .wrap{padding:42px 22px 46px}
+  .brand .who{font-size:15px}
+  .brand small{font-size:9.5px}
+  .pipe-track{grid-template-columns:1fr;gap:22px;padding-left:6px}
+  .pipe-track::before{left:21px;right:auto;top:4%;bottom:4%;width:2px;height:auto;
+    background:repeating-linear-gradient(180deg,var(--coral) 0 10px,transparent 10px 18px,var(--amber) 18px 28px,transparent 28px 36px,var(--cyan) 36px 46px,transparent 46px 54px,var(--signal) 54px 64px,transparent 64px 72px,var(--violet) 72px 82px,transparent 82px 90px)}
+  .pipe-dot{display:none}
+  .node{display:grid;grid-template-columns:32px 1fr;column-gap:16px}
+  .node .pin{margin-bottom:0;grid-row:span 2}
+  .node p{max-width:none}
+  .layer{grid-template-columns:52px 1fr;padding:15px 16px}
+  .layer .tags{grid-column:2}
+  .job{padding-left:54px}
+  .job:nth-child(even){margin-left:0}
+  .projects,.edu{grid-template-columns:1fr}
+  .degree:last-child{margin-top:0}
+  .facts .row{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:520px){
+  .brand{gap:9px}
+  .brand .mono{font-size:13px;padding:8px 9px}
+  .brand .who{font-size:13.5px}
+  .menu-btn{padding:9px 12px}
+  .certs{grid-template-columns:1fr}
+  .cert h3{min-height:0}
+  h1{font-size:clamp(38px,12.5vw,52px)}
+  .term-body{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -171,8 +297,8 @@ footer a:hover{color:var(--teal2)}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Sai Prathyusha Danthuluri — back to top">
-      <span class="dot" aria-hidden="true">SD</span>
-      <span>Sai Danthuluri<small>DevOps Engineer</small></span>
+      <span class="mono" aria-hidden="true">SPD</span>
+      <span class="who">Sai Prathyusha Danthuluri<small>DevOps Engineer</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <nav class="navlinks" id="navLinks" aria-label="Portfolio sections">
@@ -190,92 +316,127 @@ footer a:hover{color:var(--teal2)}
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Ontario, Canada · Open to DevOps / SRE roles</p>
-      <h1>From manual checks to <span class="accent">automation &amp; AI.</span></h1>
-      <p class="lede">I&rsquo;m <strong>Sai Prathyusha Danthuluri</strong>, a DevOps Engineer who spent over three and a half years in banking at <strong>Virtusa, working for CitiBank</strong> on payment systems including SWIFT and FX workflows. Now I&rsquo;m completing a <strong>Master&rsquo;s in Applied Computing at Wilfrid Laurier University</strong> (expected April 2027) and building AI/ML projects on top of that DevOps base.</p>
-      <div class="cta">
-        <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn ghost" href="https://github.com/spd-778" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3.5-8.5 5"/></svg>
-          GitHub</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/sai-prathyusha-danthuluri-15182b20b/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
-          LinkedIn</a>
+      <p class="statusline"><span class="live" aria-hidden="true"></span><span><b>STATUS: OPEN</b> · Ontario, Canada · DevOps / SRE roles</span></p>
+
+      <div class="hero-grid">
+        <div>
+          <h1>
+            <span class="row">Sai</span>
+            <span class="row outline">Prathyusha</span>
+            <span class="row">Danthuluri<span class="dotend">.</span></span>
+          </h1>
+          <p class="headline">From manual checks to <span class="grad">automation &amp; AI.</span></p>
+          <p class="lede">I&rsquo;m a DevOps Engineer who spent over three and a half years in banking at <strong>Virtusa, working for CitiBank</strong> on payment systems including SWIFT and FX workflows. Now I&rsquo;m completing a <strong>Master&rsquo;s in Applied Computing at Wilfrid Laurier University</strong> (expected April 2027) and building AI/ML projects on top of that DevOps base.</p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">See my projects</a>
+            <a class="btn ghost" href="https://github.com/spd-778" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3.5-8.5 5"/></svg>
+              GitHub</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/sai-prathyusha-danthuluri-15182b20b/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+              LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="terminal" aria-label="Summary in terminal form">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>sai@control-room: ~/career</span></div>
+          <div class="term-body">
+            <p class="cmd">whoami</p>
+            <p class="out"><b>DevOps Engineer</b> · ex-Virtusa (CitiBank Payments)</p>
+            <p class="cmd">payments --systems</p>
+            <p class="out">SWIFT · FX · 3 payment applications</p>
+            <p class="cmd">automate --stack</p>
+            <p class="out">CI/CD · Docker · Kubernetes · Terraform</p>
+            <p class="cmd">observe --signals</p>
+            <p class="out">Prometheus · Grafana · CloudWatch · Geneos</p>
+            <p class="cmd">next --build</p>
+            <p class="out">AI/ML projects · Master&rsquo;s @ Laurier, Apr 2027</p>
+            <p class="out"><span class="ok">&#9679; all systems honest</span> <span class="cursor" aria-hidden="true"></span></p>
+          </div>
+        </div>
       </div>
 
-      <div class="pipeline" aria-label="How my work has evolved">
-        <div class="stage">
-          <p class="k">Where I started</p>
-          <h3>Manual checking</h3>
-          <p>Watching payment systems by hand, reacting after something already broke.</p>
-        </div>
-        <div class="arrow" aria-hidden="true">&rarr;</div>
-        <div class="stage">
-          <p class="k">What I do</p>
-          <h3>Automation</h3>
-          <p>CI/CD, containers and monitoring that catch problems early and remove repetitive work.</p>
-        </div>
-        <div class="arrow" aria-hidden="true">&rarr;</div>
-        <div class="stage hot">
-          <p class="k">Where I&rsquo;m headed</p>
-          <h3>AI / ML</h3>
-          <p>Machine learning models that help systems spot unusual behaviour before customers feel it.</p>
+      <div class="pipe" aria-label="How my work has evolved, as a pipeline">
+        <p class="pipe-label">The pipeline so far</p>
+        <div class="pipe-track">
+          <span class="pipe-dot" aria-hidden="true"></span>
+          <div class="node" style="--c:var(--coral)"><span class="pin" aria-hidden="true">01</span><h3>Manual checks</h3><p>Watching payment systems by hand, reacting after something already broke.</p></div>
+          <div class="node" style="--c:var(--amber)"><span class="pin" aria-hidden="true">02</span><h3>CI/CD</h3><p>Pipelines that build, test and ship the same way every single time.</p></div>
+          <div class="node" style="--c:var(--cyan)"><span class="pin" aria-hidden="true">03</span><h3>Kubernetes</h3><p>Containers and infrastructure as code, repeatable on any cloud.</p></div>
+          <div class="node" style="--c:var(--signal)"><span class="pin" aria-hidden="true">04</span><h3>Monitoring</h3><p>Alerts that catch problems early, before customers feel them.</p></div>
+          <div class="node" style="--c:var(--violet)"><span class="pin" aria-hidden="true">05</span><h3>AI / ML</h3><p>Models that spot unusual behaviour and explain what they found.</p></div>
         </div>
       </div>
     </div>
   </div>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span><b>SWIFT</b> payments</span><span>&#9679;</span><span><b>FX</b> workflows</span><span>&#9679;</span><span>Kubernetes</span><span>&#9679;</span><span>Terraform</span><span>&#9679;</span><span>Prometheus</span><span>&#9679;</span><span>Grafana</span><span>&#9679;</span><span>GitHub Actions</span><span>&#9679;</span><span>AWS</span><span>&#9679;</span><span>GCP</span><span>&#9679;</span><span>RAG</span><span>&#9679;</span><span>SHAP</span><span>&#9679;</span><span>MLflow</span><span>&#9679;</span>
+      <span><b>SWIFT</b> payments</span><span>&#9679;</span><span><b>FX</b> workflows</span><span>&#9679;</span><span>Kubernetes</span><span>&#9679;</span><span>Terraform</span><span>&#9679;</span><span>Prometheus</span><span>&#9679;</span><span>Grafana</span><span>&#9679;</span><span>GitHub Actions</span><span>&#9679;</span><span>AWS</span><span>&#9679;</span><span>GCP</span><span>&#9679;</span><span>RAG</span><span>&#9679;</span><span>SHAP</span><span>&#9679;</span><span>MLflow</span><span>&#9679;</span>
+    </div>
+  </div>
+
   <section id="about">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="k">About</p>
-        <h2>Banking systems taught me reliability. Automation is how I protect it.</h2>
+      <div class="sec-head">
+        <span class="num" aria-hidden="true">01</span>
+        <div class="titles">
+          <p class="k">About</p>
+          <h2>Banking systems taught me reliability. Automation is how I protect it.</h2>
+        </div>
       </div>
       <div class="about-grid">
-        <div class="reveal">
+        <div class="pull">
+          <blockquote>&ldquo;Less <span class="hl2">manual work</span>, fewer outages, faster recovery — that is how I judge whether a change was <span class="hl">worth it</span>.&rdquo;</blockquote>
+          <aside class="facts" aria-label="Quick facts">
+            <h3>System status</h3>
+            <dl>
+              <div class="row"><dt>Based in</dt><dd>Ontario, Canada</dd></div>
+              <div class="row"><dt>Background</dt><dd>Ex-Virtusa <span>(CitiBank Payments)</span></dd></div>
+              <div class="row"><dt>Currently</dt><dd>Master&rsquo;s in Applied Computing, <span>Wilfrid Laurier University — expected April 2027</span></dd></div>
+              <div class="row"><dt>Also</dt><dd>AV/IT Student Technician / Technical Analyst <span>(part-time, Laurier)</span></dd></div>
+              <div class="row"><dt>Looking for</dt><dd>DevOps Engineer / SRE roles</dd></div>
+            </dl>
+          </aside>
+        </div>
+        <div class="about-copy">
           <p>I&rsquo;m a DevOps Engineer with <strong>over three and a half years of experience, mostly in banking</strong>. At Virtusa, working for the CitiBank client, I looked after <strong>three different payment applications, including SWIFT and FX workflows</strong> — the kind of systems where a small failure is felt by real customers, fast.</p>
-          <p>My day-to-day was CI/CD pipelines, Docker and Kubernetes, automation, monitoring and on-call. Over time that work added up: <strong>about 60% less manual operational effort</strong> for the team and <strong>about 30% fewer production outages</strong>. Less manual work, fewer outages, faster recovery — that is still how I judge whether a change was worth it.</p>
+          <p>My day-to-day was CI/CD pipelines, Docker and Kubernetes, automation, monitoring and on-call. Over time that work added up: <span class="metric">about 60% less</span> manual operational effort for the team and <span class="metric">about 30% fewer</span> production outages.</p>
           <p>Early in my career I worked in <strong>AIMS (Augmented Intelligence-led Managed Services)</strong>, on automation and intelligent monitoring. That is where I first got interested in how AI and automation reduce manual intervention, and how good monitoring and alerts help catch issues early instead of after the damage is done.</p>
           <p>Now I&rsquo;m doing my <strong>Master&rsquo;s in Applied Computing at Wilfrid Laurier University</strong>, learning machine learning models properly and building AI/ML projects that sit on top of real DevOps practice. I also work part-time at Laurier as an <strong>AV/IT student technician / technical analyst</strong>, handling technical incidents and keeping people informed when something is down and when it is back.</p>
           <p>I also worked on a <strong>research paper on AI-assisted physical layer authentication</strong> for secure wireless networks — telling legitimate devices apart from spoofed ones using Channel State Information. My part was deploying the trained model into a real-time authentication framework (CSI processing &rarr; legitimate/spoofed prediction &rarr; GRANT/REJECT), with every decision recorded in a SHA-256 hash-chained ledger so the audit trail can&rsquo;t be quietly changed.</p>
         </div>
-        <aside class="facts reveal" aria-label="Quick facts">
-          <h3>Quick facts</h3>
-          <dl>
-            <div><dt>Based in</dt><dd>Ontario, Canada</dd></div>
-            <div><dt>Background</dt><dd>Ex-Virtusa <span>(CitiBank Payments)</span></dd></div>
-            <div><dt>Currently</dt><dd>Master&rsquo;s in Applied Computing, <span>Wilfrid Laurier University — expected April 2027</span></dd></div>
-            <div><dt>Also</dt><dd>AV/IT Student Technician / Technical Analyst <span>(part-time, Laurier)</span></dd></div>
-            <div><dt>Looking for</dt><dd>DevOps Engineer / SRE roles</dd></div>
-          </dl>
-        </aside>
       </div>
     </div>
   </section>
 
   <section id="skills" class="alt">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="k">Skills</p>
-        <h2>The tools I actually work with</h2>
-        <p>Grouped the way I use them on the job, not as a keyword list.</p>
+      <div class="sec-head">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="titles">
+          <p class="k">Skills · the stack</p>
+          <h2>The tools I actually work with, layer by layer</h2>
+          <p class="sub">Grouped the way I use them on the job, not as a keyword list — from the cloud underneath to the AI on top.</p>
+        </div>
       </div>
-      <div class="skills">
-        <div class="skill reveal"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A7 7 0 0 0 4.3 12 3.5 3.5 0 0 0 6 19h11.5Z"/></svg></span>Cloud</h3>
+      <div class="stack">
+        <div class="layer" style="--i:0;--c:var(--cyan)"><span class="lvl">L1</span><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A7 7 0 0 0 4.3 12 3.5 3.5 0 0 0 6 19h11.5Z"/></svg>Cloud</h3>
           <ul class="tags"><li>AWS</li><li>GCP</li></ul></div>
-        <div class="skill reveal"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8"/></svg></span>Containers &amp; Orchestration</h3>
-          <ul class="tags"><li>Docker</li><li>Kubernetes</li></ul></div>
-        <div class="skill reveal"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></span>Infrastructure as Code</h3>
+        <div class="layer" style="--i:1;--c:var(--signal)"><span class="lvl">L2</span><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg>Infrastructure as Code</h3>
           <ul class="tags"><li>Terraform</li><li>Ansible</li></ul></div>
-        <div class="skill reveal"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.5 7.5 15.5 11M8.5 16.5 15.5 13"/></svg></span>CI/CD</h3>
+        <div class="layer" style="--i:2;--c:var(--amber)"><span class="lvl">L3</span><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8"/></svg>Containers &amp; Orchestration</h3>
+          <ul class="tags"><li>Docker</li><li>Kubernetes</li></ul></div>
+        <div class="layer" style="--i:3;--c:var(--coral)"><span class="lvl">L4</span><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9v6M8.5 7.5 15.5 11M8.5 16.5 15.5 13"/></svg>CI/CD</h3>
           <ul class="tags"><li>Jenkins</li><li>GitHub Actions</li></ul></div>
-        <div class="skill reveal"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span>Observability</h3>
+        <div class="layer" style="--i:4;--c:var(--cyan)"><span class="lvl">L5</span><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg>Observability</h3>
           <ul class="tags"><li>Prometheus</li><li>Grafana</li><li>CloudWatch</li><li>ITRS Geneos</li></ul></div>
-        <div class="skill reveal"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>Languages &amp; Data</h3>
+        <div class="layer" style="--i:5;--c:var(--signal)"><span class="lvl">L6</span><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Languages &amp; Data</h3>
           <ul class="tags"><li>Python</li><li>Shell</li><li>SQL</li><li>PostgreSQL</li><li>Oracle SQL</li></ul></div>
-        <div class="skill reveal"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>Reliability Practices</h3>
+        <div class="layer" style="--i:6;--c:var(--amber)"><span class="lvl">L7</span><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Reliability Practices</h3>
           <ul class="tags"><li>Incident management</li><li>Root cause analysis</li><li>Blameless postmortems</li><li>SLOs / SLIs</li><li>Error budgets</li></ul></div>
-        <div class="skill reveal"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.5 6.5 10 10M17.5 6.5 14 10M6.5 17.5 10 14M17.5 17.5 14 14"/></svg></span>AI / ML</h3>
+        <div class="layer" style="--i:7;--c:var(--violet)"><span class="lvl">L8</span><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.5 6.5 10 10M17.5 6.5 14 10M6.5 17.5 10 14M17.5 17.5 14 14"/></svg>AI / ML</h3>
           <ul class="tags"><li>scikit-learn</li><li>RAG</li><li>SHAP</li><li>MLflow</li><li>FastAPI</li></ul></div>
       </div>
     </div>
@@ -283,34 +444,49 @@ footer a:hover{color:var(--teal2)}
 
   <section id="experience">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="k">Experience</p>
-        <h2>Mostly DevOps, in banking where reliability matters</h2>
+      <div class="sec-head">
+        <span class="num" aria-hidden="true">03</span>
+        <div class="titles">
+          <p class="k">Experience · deployment history</p>
+          <h2>Mostly DevOps, in banking where reliability matters</h2>
+        </div>
       </div>
       <div class="timeline">
-        <article class="job current reveal">
-          <p class="when">Current · Part-time</p>
-          <h3>AV/IT Student Technician / Technical Analyst<span class="badge">Now</span></h3>
-          <p class="org">Wilfrid Laurier University</p>
-          <p>Handling technical incidents and application downtime on campus — sending notifications to everyone when something is down, and updates when it is back up. Same incident habits as banking, smaller blast radius.</p>
+        <article class="job" style="--c:var(--signal)">
+          <span class="gate" aria-hidden="true">v4</span>
+          <div class="panel">
+            <p class="when">Current · Part-time</p>
+            <h3>AV/IT Student Technician / Technical Analyst<span class="badge">Now</span></h3>
+            <p class="org">Wilfrid Laurier University</p>
+            <p>Handling technical incidents and application downtime on campus — sending notifications to everyone when something is down, and updates when it is back up. Same incident habits as banking, smaller blast radius.</p>
+          </div>
         </article>
-        <article class="job reveal">
-          <p class="when">Aug 2023 — Nov 2025</p>
-          <h3>DevOps Engineer</h3>
-          <p class="org">Virtusa · CitiBank client, Payments</p>
-          <p>DevOps for three payment applications, including SWIFT and FX workflows: CI/CD pipelines, Docker and Kubernetes deployments, automation of repetitive operational work, monitoring and on-call. This is the work that brought manual operational effort down by about 60% and production outages down by about 30%.</p>
+        <article class="job" style="--c:var(--cyan)">
+          <span class="gate" aria-hidden="true">v3</span>
+          <div class="panel">
+            <p class="when">Aug 2023 — Nov 2025</p>
+            <h3>DevOps Engineer</h3>
+            <p class="org">Virtusa · CitiBank client, Payments</p>
+            <p>DevOps for three payment applications, including SWIFT and FX workflows: CI/CD pipelines, Docker and Kubernetes deployments, automation of repetitive operational work, monitoring and on-call. This is the work that brought manual operational effort down by about 60% and production outages down by about 30%.</p>
+          </div>
         </article>
-        <article class="job reveal">
-          <p class="when">Jun 2022 — Aug 2023</p>
-          <h3>Production Reliability Engineer</h3>
-          <p class="org">Virtusa</p>
-          <p>A reliability role early in my career, before moving fully into DevOps — incident response, monitoring, alerts and root cause analysis. It taught me how production systems actually fail, which still shapes how I build automation today.</p>
+        <article class="job" style="--c:var(--amber)">
+          <span class="gate" aria-hidden="true">v2</span>
+          <div class="panel">
+            <p class="when">Jun 2022 — Aug 2023</p>
+            <h3>Production Reliability Engineer</h3>
+            <p class="org">Virtusa</p>
+            <p>A reliability role early in my career, before moving fully into DevOps — incident response, monitoring, alerts and root cause analysis. It taught me how production systems actually fail, which still shapes how I build automation today.</p>
+          </div>
         </article>
-        <article class="job reveal">
-          <p class="when">Jan 2022 — Apr 2022</p>
-          <h3>DevOps Intern</h3>
-          <p class="org">Virtusa</p>
-          <p>Started in AIMS (Augmented Intelligence-led Managed Services) — automation, intelligent monitoring, automated alerts and reports. Where my interest in AI reducing manual work first began.</p>
+        <article class="job" style="--c:var(--coral)">
+          <span class="gate" aria-hidden="true">v1</span>
+          <div class="panel">
+            <p class="when">Jan 2022 — Apr 2022</p>
+            <h3>DevOps Intern</h3>
+            <p class="org">Virtusa</p>
+            <p>Started in AIMS (Augmented Intelligence-led Managed Services) — automation, intelligent monitoring, automated alerts and reports. Where my interest in AI reducing manual work first began.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -318,10 +494,13 @@ footer a:hover{color:var(--teal2)}
 
   <section id="projects" class="alt">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="k">Projects</p>
-        <h2>Built, tested, and honest about what&rsquo;s finished</h2>
-        <p>Real repositories with real limits stated plainly — including where the data is synthetic and where work is still in progress.</p>
+      <div class="sec-head">
+        <span class="num" aria-hidden="true">04</span>
+        <div class="titles">
+          <p class="k">Projects · services</p>
+          <h2>Built, tested, and honest about what&rsquo;s finished</h2>
+          <p class="sub">Real repositories with real limits stated plainly — including where the data is synthetic and where work is still in progress.</p>
+        </div>
       </div>
       <div class="filters" role="group" aria-label="Filter projects">
         <button type="button" data-filter="all" aria-pressed="true">All projects</button>
@@ -329,35 +508,51 @@ footer a:hover{color:var(--teal2)}
         <button type="button" data-filter="devops" aria-pressed="false">DevOps / SRE</button>
       </div>
       <div class="projects">
-        <article class="card reveal" data-cat="ai devops">
-          <div class="top"><h3>PanicPatch AI</h3><span class="kind">AI · SRE</span></div>
-          <p>An incident-response assistant that diagnoses likely root causes with machine learning, compares an MLP deep-learning model against classical models, and answers from RAG runbooks with cited evidence instead of guessing. Served with FastAPI and Prometheus metrics, packaged with Docker, checked by GitHub Actions CI.</p>
-          <ul class="tags"><li>scikit-learn</li><li>MLP</li><li>RAG</li><li>FastAPI</li><li>Prometheus</li><li>Docker</li><li>GitHub Actions</li></ul>
-          <p class="note">Trained and tested on clearly labelled <strong>synthetic incident data</strong>. Ensemble test macro-F1: 0.9890 on that synthetic set — a learning result, not a production claim.</p>
-          <p class="gh"><a href="https://github.com/spd-778/panicpatch-ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3.5-8.5 5"/></svg>View on GitHub</a></p>
+        <article class="card" data-cat="ai devops" style="--c:var(--violet)">
+          <div class="bar"><i aria-hidden="true"></i><span class="svc">svc/panicpatch-ai</span><span class="chip">Synthetic data</span></div>
+          <div class="body">
+            <div class="top"><h3>PanicPatch AI</h3><span class="kind">AI · SRE</span></div>
+            <p>An incident-response assistant that diagnoses likely root causes with machine learning, compares an MLP deep-learning model against classical models, and answers from RAG runbooks with cited evidence instead of guessing. Served with FastAPI and Prometheus metrics, packaged with Docker, checked by GitHub Actions CI.</p>
+            <svg class="spark" viewBox="0 0 300 38" preserveAspectRatio="none" aria-hidden="true"><polygon class="area" points="0,30 40,26 80,28 120,18 160,20 200,10 240,12 300,4 300,38 0,38"/><polyline points="0,30 40,26 80,28 120,18 160,20 200,10 240,12 300,4"/></svg>
+            <ul class="tags"><li>scikit-learn</li><li>MLP</li><li>RAG</li><li>FastAPI</li><li>Prometheus</li><li>Docker</li><li>GitHub Actions</li></ul>
+            <p class="note">Trained and tested on clearly labelled <strong>synthetic incident data</strong>. Ensemble test macro-F1: 0.9890 on that synthetic set — a learning result, not a production claim.</p>
+            <p class="gh"><a href="https://github.com/spd-778/panicpatch-ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3.5-8.5 5"/></svg>View on GitHub</a></p>
+          </div>
         </article>
 
-        <article class="card reveal" data-cat="ai devops">
-          <div class="top"><h3>LedgerOps</h3><span class="kind">Banking · DevOps · AI</span></div>
-          <p>A banking transaction platform built the way I worked in payments: Kubernetes and Docker, GitHub Actions CI/CD, Grafana dashboards and Trivy security scanning. The AI layer adds fraud-detection models with SHAP explanations, a RAG investigation assistant and MLflow experiment tracking.</p>
-          <ul class="tags"><li>Kubernetes</li><li>Docker</li><li>GitHub Actions</li><li>Grafana</li><li>Trivy</li><li>SHAP</li><li>RAG</li><li>MLflow</li></ul>
-          <p class="note">The AI/ML upgrade is <strong>in progress on a draft branch</strong>, honestly labelled in the repo — not merged, not presented as finished.</p>
-          <p class="gh"><a href="https://github.com/spd-778/ledgerops" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3.5-8.5 5"/></svg>View on GitHub</a></p>
+        <article class="card" data-cat="ai devops" style="--c:var(--amber)">
+          <div class="bar"><i aria-hidden="true"></i><span class="svc">svc/ledgerops</span><span class="chip">Draft branch</span></div>
+          <div class="body">
+            <div class="top"><h3>LedgerOps</h3><span class="kind">Banking · DevOps · AI</span></div>
+            <p>A banking transaction platform built the way I worked in payments: Kubernetes and Docker, GitHub Actions CI/CD, Grafana dashboards and Trivy security scanning. The AI layer adds fraud-detection models with SHAP explanations, a RAG investigation assistant and MLflow experiment tracking.</p>
+            <svg class="spark" viewBox="0 0 300 38" preserveAspectRatio="none" aria-hidden="true"><polygon class="area" points="0,22 40,24 80,16 120,19 160,12 200,15 240,9 300,11 300,38 0,38"/><polyline points="0,22 40,24 80,16 120,19 160,12 200,15 240,9 300,11"/></svg>
+            <ul class="tags"><li>Kubernetes</li><li>Docker</li><li>GitHub Actions</li><li>Grafana</li><li>Trivy</li><li>SHAP</li><li>RAG</li><li>MLflow</li></ul>
+            <p class="note">The AI/ML upgrade is <strong>in progress on a draft branch</strong>, honestly labelled in the repo — not merged, not presented as finished.</p>
+            <p class="gh"><a href="https://github.com/spd-778/ledgerops" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3.5-8.5 5"/></svg>View on GitHub</a></p>
+          </div>
         </article>
 
-        <article class="card reveal" data-cat="devops">
-          <div class="top"><h3>PawGuard</h3><span class="kind">DevOps · SRE</span></div>
-          <p>A cloud DevOps and SRE platform on GCP: infrastructure defined in Terraform, services in Docker, and Prometheus monitoring with SLO-based alerting — so alerts fire on user impact, not just on noisy metrics.</p>
-          <ul class="tags"><li>GCP</li><li>Terraform</li><li>Docker</li><li>Prometheus</li><li>SLOs</li><li>Alerting</li></ul>
-          <p class="note">Built to practise the full SRE loop: define the objective, measure it, alert on the error budget.</p>
-          <p class="gh"><a href="https://github.com/spd-778/pawguard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3.5-8.5 5"/></svg>View on GitHub</a></p>
+        <article class="card" data-cat="devops" style="--c:var(--signal)">
+          <div class="bar"><i aria-hidden="true"></i><span class="svc">svc/pawguard</span><span class="chip">SLO alerting</span></div>
+          <div class="body">
+            <div class="top"><h3>PawGuard</h3><span class="kind">DevOps · SRE</span></div>
+            <p>A cloud DevOps and SRE platform on GCP: infrastructure defined in Terraform, services in Docker, and Prometheus monitoring with SLO-based alerting — so alerts fire on user impact, not just on noisy metrics.</p>
+            <svg class="spark" viewBox="0 0 300 38" preserveAspectRatio="none" aria-hidden="true"><polygon class="area" points="0,18 40,20 80,17 120,21 160,18 200,19 240,17 300,18 300,38 0,38"/><polyline points="0,18 40,20 80,17 120,21 160,18 200,19 240,17 300,18"/></svg>
+            <ul class="tags"><li>GCP</li><li>Terraform</li><li>Docker</li><li>Prometheus</li><li>SLOs</li><li>Alerting</li></ul>
+            <p class="note">Built to practise the full SRE loop: define the objective, measure it, alert on the error budget.</p>
+            <p class="gh"><a href="https://github.com/spd-778/pawguard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3.5-8.5 5"/></svg>View on GitHub</a></p>
+          </div>
         </article>
 
-        <article class="card reveal" data-cat="devops">
-          <div class="top"><h3>SustAIn</h3><span class="kind">AWS · Laurier</span></div>
-          <p>A cloud-native inventory and sustainability application built at Wilfrid Laurier University on AWS — tracking inventory with sustainability in mind, designed as a proper cloud application rather than a single-server demo.</p>
-          <ul class="tags"><li>AWS</li><li>Cloud-native</li><li>Inventory</li><li>Sustainability</li></ul>
-          <p class="note">University project at Wilfrid Laurier. Happy to walk through the architecture in conversation.</p>
+        <article class="card" data-cat="devops" style="--c:var(--cyan)">
+          <div class="bar"><i aria-hidden="true"></i><span class="svc">svc/sustain</span><span class="chip">University</span></div>
+          <div class="body">
+            <div class="top"><h3>SustAIn</h3><span class="kind">AWS · Laurier</span></div>
+            <p>A cloud-native inventory and sustainability application built at Wilfrid Laurier University on AWS — tracking inventory with sustainability in mind, designed as a proper cloud application rather than a single-server demo.</p>
+            <svg class="spark" viewBox="0 0 300 38" preserveAspectRatio="none" aria-hidden="true"><polygon class="area" points="0,28 40,25 80,26 120,21 160,22 200,16 240,17 300,12 300,38 0,38"/><polyline points="0,28 40,25 80,26 120,21 160,22 200,16 240,17 300,12"/></svg>
+            <ul class="tags"><li>AWS</li><li>Cloud-native</li><li>Inventory</li><li>Sustainability</li></ul>
+            <p class="note">University project at Wilfrid Laurier. Happy to walk through the architecture in conversation.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -365,35 +560,41 @@ footer a:hover{color:var(--teal2)}
 
   <section id="certifications">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="k">Certifications</p>
-        <h2>Certified, with dates</h2>
+      <div class="sec-head">
+        <span class="num" aria-hidden="true">05</span>
+        <div class="titles">
+          <p class="k">Certifications · credentials</p>
+          <h2>Certified, with dates</h2>
+        </div>
       </div>
       <div class="certs">
-        <div class="cert reveal"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><h3>AWS Certified DevOps Engineer — Professional</h3><p>Amazon Web Services · Apr 2025</p></div></div>
-        <div class="cert reveal"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><h3>Site Reliability Engineering Foundation</h3><p>Mar 2024</p></div></div>
-        <div class="cert reveal"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><h3>AWS Certified Developer — Associate</h3><p>Amazon Web Services · Dec 2023</p></div></div>
-        <div class="cert reveal"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><h3>Oracle Database SQL Certified Associate</h3><p>Oracle · Oct 2023</p></div></div>
-        <div class="cert reveal"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><h3>AWS Certified Solutions Architect — Associate</h3><p>Amazon Web Services · Jun 2023</p></div></div>
-        <div class="cert reveal"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><div><h3>ITIL 4 Foundation</h3><p>Mar 2022</p></div></div>
+        <div class="cert" style="--c:var(--amber)"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><h3>AWS Certified DevOps Engineer — Professional</h3><p>Amazon Web Services · <b>Apr 2025</b></p></div>
+        <div class="cert" style="--c:var(--signal)"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><h3>Site Reliability Engineering Foundation</h3><p><b>Mar 2024</b></p></div>
+        <div class="cert" style="--c:var(--amber)"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><h3>AWS Certified Developer — Associate</h3><p>Amazon Web Services · <b>Dec 2023</b></p></div>
+        <div class="cert" style="--c:var(--coral)"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><h3>Oracle Database SQL Certified Associate</h3><p>Oracle · <b>Oct 2023</b></p></div>
+        <div class="cert" style="--c:var(--amber)"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><h3>AWS Certified Solutions Architect — Associate</h3><p>Amazon Web Services · <b>Jun 2023</b></p></div>
+        <div class="cert" style="--c:var(--cyan)"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><h3>ITIL 4 Foundation</h3><p><b>Mar 2022</b></p></div>
       </div>
     </div>
   </section>
 
   <section id="education" class="alt">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="k">Education</p>
-        <h2>Learning, formally and otherwise</h2>
+      <div class="sec-head">
+        <span class="num" aria-hidden="true">06</span>
+        <div class="titles">
+          <p class="k">Education</p>
+          <h2>Learning, formally and otherwise</h2>
+        </div>
       </div>
       <div class="edu">
-        <article class="degree reveal">
+        <article class="degree">
           <p class="when">Jan 2026 — Apr 2027 (expected)</p>
           <h3>Master&rsquo;s in Applied Computing</h3>
           <p class="school">Wilfrid Laurier University · Brantford, Canada</p>
           <span class="grade">GPA 10.17 / 12</span>
         </article>
-        <article class="degree reveal">
+        <article class="degree">
           <p class="when">2018 — 2022</p>
           <h3>B.Tech, Electronics and Communication Engineering</h3>
           <p class="school">QIS College of Engineering and Technology · India</p>
@@ -405,11 +606,11 @@ footer a:hover{color:var(--teal2)}
 
   <section id="contact">
     <div class="wrap">
-      <div class="contact reveal">
-        <p class="k" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2);margin:0 0 8px">Contact</p>
+      <div class="contact">
+        <p class="k">07 · Contact</p>
         <h2>Let&rsquo;s talk about reliable systems.</h2>
         <p>I&rsquo;m open to DevOps Engineer and SRE roles in Canada. The fastest way to reach me is LinkedIn — and my GitHub shows the work behind everything on this page.</p>
-        <div class="cta" style="margin:0">
+        <div class="cta">
           <a class="btn primary" href="https://www.linkedin.com/in/sai-prathyusha-danthuluri-15182b20b/" target="_blank" rel="noopener">Message me on LinkedIn</a>
           <a class="btn ghost" href="https://github.com/spd-778" target="_blank" rel="noopener">github.com/spd-778</a>
         </div>
@@ -420,7 +621,7 @@ footer a:hover{color:var(--teal2)}
 
 <footer>
   <div class="wrap">
-    <span>Sai Prathyusha Danthuluri · DevOps Engineer · Ontario, Canada</span>
+    <span><span class="fname">Sai Prathyusha Danthuluri</span> · DevOps Engineer · Ontario, Canada</span>
     <nav aria-label="Footer">
       <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </nav>
@@ -429,7 +630,6 @@ footer a:hover{color:var(--teal2)}
 
 <script>
 (function(){
-  // Mobile menu
   var btn=document.getElementById('menuBtn'), links=document.getElementById('navLinks');
   btn.addEventListener('click',function(){
     var open=links.classList.toggle('open');
@@ -439,7 +639,6 @@ footer a:hover{color:var(--teal2)}
     if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false');}
   });
 
-  // Project filter
   var filterBtns=document.querySelectorAll('.filters button');
   var cards=document.querySelectorAll('.card[data-cat]');
   filterBtns.forEach(function(b){
@@ -450,26 +649,10 @@ footer a:hover{color:var(--teal2)}
       cards.forEach(function(c){
         var show=(f==='all')||c.getAttribute('data-cat').split(' ').indexOf(f)>-1;
         c.hidden=!show;
-        if(show)c.classList.add('in');
       });
     });
   });
 
-  // Reveal on scroll
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealEls=document.querySelectorAll('.reveal');
-  if(reduced||!('IntersectionObserver' in window)){
-    revealEls.forEach(function(el){el.classList.add('in');});
-  }else{
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
-      });
-    },{threshold:0.08});
-    revealEls.forEach(function(el){io.observe(el);});
-  }
-
-  // Scrollspy
   var navA={};
   links.querySelectorAll('a').forEach(function(a){navA[a.getAttribute('href').slice(1)]=a;});
   if('IntersectionObserver' in window){
